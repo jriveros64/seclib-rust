@@ -20,7 +20,7 @@ Resumen, sin reemplazar esas fuentes:
 - **El laptop es uno solo.** Las suites pesadas van de a una y se coordinan con el custodio.
 - **Cada respuesta al dueño empieza con la fecha y hora del laptop**, leídas del reloj.
 - **Cuando la sesión es larga se avisa** (primer resumen automático o cierre de tramo) y se propone un prompt mínimo que apunte a archivos.
-- **Mientras A_Budget no termine, sólo A_Budget desarrolla; los demás dejan lista la arquitectura (dueño, 2026-10-16 19:11).
+- **Mientras A_Budget no termine, sólo A_Budget desarrolla;** los demás dejan lista la arquitectura (dueño, 2026-10-16 19:11).
 <!-- metodo-comun:fin -->
 
 > **AVISO DEL ECOSISTEMA — 2026-09-07.** Hay un mensaje para este proyecto en
