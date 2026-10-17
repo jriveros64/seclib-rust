@@ -28,23 +28,20 @@ Resumen, sin reemplazar esas fuentes:
 > entre Claude y Codex: todo encargo y relevo pasa por `tools/codex_relevo.ps1`*, y *quien está en el
 > sandbox tiene que poder ejecutar el gate del proyecto: Windows por defecto, WSL sólo con gate Linux
 > declarado*. **Léelo antes del próximo despacho a Codex.** Estándar §4.3 (v1.9).
-## Python para PyO3 al compilar
+## Workspace sólo Rust
 
-Decisión del dueño, 2026-10-16 21:02: todo comando de cargo de este workspace corre con
-`PYO3_PYTHON=C:\Users\DELL\AppData\Local\Programs\Python\Python312\python.exe` (Python 3.12.10,
-con `libs\python312.lib`).
+Decisión del dueño, 2026-10-16 22:00: se retiró el puente PyO3 `bindings/seclib-py`, junto
+con PyO3 y los 2 `ignore` de sus avisos en `deny.toml`. Ningún comando de cargo necesita
+`PYO3_PYTHON` ni un Python concreto. El único consumidor medido, A_Remuneraciones, usa sólo
+`seclib-core`.
 
-- **Por qué:** `bindings/seclib-py` fija PyO3 0.22.6, que admite Python ≤ 3.13, y el Python por
-  defecto de la máquina es 3.14.4. Sin la variable, la compilación reprueba: medido en el monorepo
-  archivado `A_Seguridad` (`AUDIT_Codex_Seguridad/relevos/20261016_193921_reporte.md`), que
-  fija el mismo PyO3.
-- **Dónde se fija:** en la misma sesión del comando de cargo (`$env:PYO3_PYTHON = '...'` antes
-  de cargo), dentro del encargo de cada despacho a Codex o del script del gate. **Nunca** en la
-  configuración global del usuario ni en `.cargo/config.toml`.
-- **Sin cambiar código ni dependencias.** Subir PyO3 es decisión del dueño, al reactivar el
-  desarrollo. `PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1` no se usa: sería un parche.
-- **Estado:** en este repositorio todavía no se ha compilado con la variable (`NO MEDIDO`). El
-  dueño pidió no compilar aquí mientras el desarrollo está pausado.
+- **Compilación sin el puente:** `NO MEDIDO` hasta el tramo 6 de A_Seguridad (pieza T6-P4), que
+  espera turno de compilación.
+- **Referencia del comportamiento esperado:** la implementación Python se retiró del laptop el
+  2026-10-16 (decisión del dueño de las 22:09). Su código sigue en GitHub,
+  `jriveros64/seclib-python` en `8a4ee65`.
+- **Piezas candidatas del primer tramo:** están en `TRAMOS.md`, todas `NO INICIADA`. Se
+  desarrollan cuando el dueño reactive este repositorio.
 
 ## Memoria central de errores
 

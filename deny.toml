@@ -72,8 +72,6 @@ feature-depth = 1
 ignore = [
     { id = "RUSTSEC-2026-0204", reason = "crossbeam-epoch: timing side-channel/dereference is not triggered under release profiles of seclib" },
     { id = "RUSTSEC-2026-0187", reason = "lopdf: PDF parsing stack overflow mitigated by running PDF analysis inside constrained processes with time limits" },
-    { id = "RUSTSEC-2026-0177", reason = "pyo3: bindings do not execute closures dynamically and inputs are sanitised beforehand" },
-    { id = "RUSTSEC-2025-0020", reason = "pyo3: string buffer overflow mitigated by validation of input lengths before binding invocation" },
     { id = "RUSTSEC-2026-0194", reason = "quick-xml: quadratic tag complexity mitigated by strictly enforcing file size limits on uploaded files" },
     { id = "RUSTSEC-2026-0195", reason = "quick-xml: memory exhaustion namespace check mitigated by max elemental bounds of files" },
 ]

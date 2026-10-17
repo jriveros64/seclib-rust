@@ -2,14 +2,13 @@
 
 Capa de seguridad transversal (Transversal Security Layer) para aplicaciones
 backend. Este repositorio es el **puerto en Rust** de seclib: un núcleo de
-seguridad reutilizable, sus enlaces para Python y un servidor de referencia.
+seguridad reutilizable y un servidor de referencia.
 
 ## Estructura del workspace
 
 | Ruta | Crate | Rol |
 |------|-------|-----|
 | `crates/seclib-core` | `seclib-core` | Núcleo de la librería (lógica de seguridad). |
-| `bindings/seclib-py` | `seclib-py` | Enlaces PyO3 (`cdylib`) para consumir el núcleo desde Python. |
 | `server/seclib-server` | `seclib-server` | Servidor de referencia (axum). |
 
 ## Postura de seguridad

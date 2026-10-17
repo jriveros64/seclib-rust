@@ -26,8 +26,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Python es necesario para (a) compilar el binding PyO3 seclib-py,
-      # (b) los gates de shell, y (c) detect-secrets.
+      # Python es necesario para (a) los gates de shell y (b) detect-secrets.
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -76,7 +75,7 @@ jobs:
         run: |
           python -c '
           import sys, glob, re
-          files = glob.glob("crates/**/*.rs", recursive=True) + glob.glob("bindings/**/*.rs", recursive=True) + glob.glob("server/**/*.rs", recursive=True)
+          files = glob.glob("crates/**/*.rs", recursive=True) + glob.glob("server/**/*.rs", recursive=True)
           allow_clippy_re = re.compile(r"allow\s*\(\s*clippy\s*::")
           failed = False
           for f in files:
